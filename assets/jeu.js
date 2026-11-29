@@ -53,10 +53,12 @@ if (current) {
 
     if (select.value !== current.id) {
       document.querySelector("#blague").textContent = current.joke;
-      gif.alt = current.description;
+      gif.alt = "Un homme en costume réagit avec surprise.";
       gif.hidden = false;
-      const extension = matchMedia("(prefers-reduced-motion: reduce)").matches ? "png" : "gif";
-      gif.src = `assets/gifs/${current.slug}.${extension}`;
+      gif.width = 480;
+      gif.height = 480;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      gif.src = reducedMotion ? "assets/gifs/wow.jpg" : "assets/gifs/wow.gif";
       show(failure);
       return;
     }
