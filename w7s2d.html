@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr" data-nain="w7s2d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex" >
+  <meta name="theme-color" content="#142c27">
+  <title>À qui appartient ce nain ?</title>
+  <link rel="stylesheet" href="assets/jeu.css">
+  <script defer src="assets/jeu.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="embleme" aria-hidden="true">✦</span>
+      <span>La chasse aux nains</span>
+    </header>
+    <div class="carte">
+      <section id="question">
+        <h1>À qui appartient<br>ce <em>nain&nbsp;?</em></h1>
+        <form id="jeu" hidden>
+          <label for="prenom">Choisis un prénom</label>
+          <select id="prenom" required>
+            <option value="" disabled selected>Sélectionner</option>
+          </select>
+          <button type="submit">Valider</button>
+        </form>
+        <noscript><p>Active JavaScript pour jouer.</p></noscript>
+      </section>
+      <section id="echec" hidden aria-labelledby="echec-titre">
+        <h1 id="echec-titre" tabindex="-1">Raté&nbsp;!</h1>
+        <img id="gif" width="320" height="200" alt="" hidden>
+        <p id="blague"></p>
+        <button id="reessayer" type="button">Réessayer</button>
+      </section>
+      <section id="succes" hidden aria-labelledby="succes-titre">
+        <h1 id="succes-titre" tabindex="-1">Nain <em>trouvé&nbsp;!</em></h1>
+        <p id="bravo"></p>
+        <div class="video">
+          <video id="video" controls playsinline preload="none" hidden></video>
+          <p id="attente">Ta vidéo personnalisée arrive bientôt.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

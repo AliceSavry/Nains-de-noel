@@ -1,0 +1,96 @@
+:root {
+  color-scheme: dark;
+  color: #fff2cf;
+  background: #142c27;
+  font-family: system-ui, sans-serif;
+  font-size: 100%;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 80% 0, #355640 0, #142c27 65%);
+  padding: max(2rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+}
+
+main { max-width: 28rem; margin: 0 auto; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 1rem;
+  color: #f4db9f;
+  font-weight: 700;
+}
+
+.embleme {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #a68e58;
+  border-radius: 50%;
+}
+
+.carte {
+  padding: clamp(1.2rem, 5vw, 2rem);
+  border: 1px solid #617257;
+  border-radius: 1.5rem;
+  background: #223b31;
+  box-shadow: 0 1rem 3rem #0b201a99;
+}
+
+h1 {
+  font: 700 clamp(2.5rem, 10vw, 3.9rem)/1 Georgia, serif;
+  letter-spacing: -.05em;
+  margin: .25rem 0 1.4rem;
+}
+
+h1 em { color: #f6c878; }
+p { line-height: 1.5; }
+
+form { display: grid; gap: .8rem; margin-top: 2rem; }
+label { font-weight: 650; }
+
+select, button {
+  width: 100%;
+  min-height: 3.35rem;
+  padding: .7rem .95rem;
+  border: 1px solid #86977d;
+  border-radius: .7rem;
+  font: inherit;
+}
+
+select {
+  appearance: none;
+  color: #fff2cf;
+  background:
+    linear-gradient(45deg, transparent 50%, #f6c878 50%) right 1.2rem center / .35rem .35rem no-repeat,
+    linear-gradient(135deg, #f6c878 50%, transparent 50%) right .85rem center / .35rem .35rem no-repeat,
+    #142c27;
+  padding-right: 2.4rem;
+}
+
+button {
+  cursor: pointer;
+  color: #2e2516;
+  background: #f6c878;
+  border-color: #f6c878;
+  font-weight: 750;
+}
+@media (hover: hover) { button:hover { background: #ffda99; } }
+:focus-visible { outline: 2px solid #fff2cf; outline-offset: 4px; }
+
+img, video { display: block; width: 100%; border-radius: .8rem; }
+img { height: auto; }
+.video {
+  padding: .8rem;
+  border: 1px dashed #86977d;
+  border-radius: .8rem;
+  background: #142c27;
+}
+.video p { margin: 0; }
