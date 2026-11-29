@@ -1,4 +1,5 @@
 const people = [
+  {"id":"h8q6m","name":"Alice","joke":"Même un double espresso ne sauvera pas cette réponse.","video":""},
   {"id": "m7z4q", "slug": "capucine", "name": "Capucine", "joke": "Patte de velours, verdict sans appel.", "description": "Le chat lève la patte devant une empreinte.", "video": ""},
   {"id": "x5t9p", "slug": "cassandra", "name": "Cassandra", "joke": "Même le café ne sauvera pas cette réponse.", "description": "La tasse tremble et le café déborde.", "video": ""},
   {"id": "f3w8n", "slug": "gabriel", "name": "Gabriel", "joke": "Erreur 404. Bon prénom introuvable.", "description": "Un message d’erreur bondit au-dessus de l’ordinateur.", "video": ""},
