@@ -17,6 +17,8 @@ const people = [
   {"id": "b3r6m", "slug": "thierry-dubois", "name": "Thierry Dubois", "joke": "Le bonnet penche. Le verdict est sans appel.", "description": "Le nain secoue la tête sous son grand bonnet.", "video": ""}
 ];
 
+const salonCanardRoyale = "https://canard-royale-production.up.railway.app/";
+
 const question = document.querySelector("#question");
 const form = document.querySelector("#jeu");
 const select = document.querySelector("#prenom");
@@ -66,16 +68,15 @@ if (current) {
 
     document.querySelector("#bravo").textContent = `Bravo, ${current.name} !`;
     show(success);
-    if (current.video) {
-      video.addEventListener("error", () => {
-        video.hidden = true;
-        pending.hidden = false;
-        pending.textContent = "La vidéo est momentanément indisponible.";
-      }, { once: true });
-      video.src = current.video;
-      video.hidden = false;
-      pending.hidden = true;
-    }
+    // La bonne réponse ouvre le même salon, sans transmettre le prénom.
+    // Le lien reste disponible si la navigation automatique est interrompue.
+    video.hidden = true;
+    pending.hidden = false;
+    const lien = document.createElement("a");
+    lien.href = salonCanardRoyale;
+    lien.textContent = "Rejoindre Canard Royale";
+    pending.replaceChildren(document.createTextNode("Direction le salon ! "), lien);
+    window.location.assign(salonCanardRoyale);
   });
 
   document.querySelector("#reessayer").addEventListener("click", () => {
