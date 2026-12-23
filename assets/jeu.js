@@ -29,14 +29,6 @@ const video = document.querySelector("#video");
 const pending = document.querySelector("#attente");
 const current = people.find((person) => person.id === document.documentElement.dataset.nain);
 
-function shuffle(choices) {
-  for (let index = choices.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [choices[index], choices[other]] = [choices[other], choices[index]];
-  }
-  return choices;
-}
-
 function show(outcome) {
   question.hidden = true;
   outcome.hidden = false;
@@ -44,7 +36,7 @@ function show(outcome) {
 }
 
 if (current) {
-  const choices = shuffle([...people]);
+  const choices = [...people].sort((a, b) => a.name.localeCompare(b.name, "fr", { sensitivity: "base" }));
   for (const { id, name } of choices) {
     select.add(new Option(name, id));
   }
